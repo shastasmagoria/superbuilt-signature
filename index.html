@@ -53,7 +53,7 @@ body.is-phone .desk,body:not(.is-phone) .mob{display:none}
 .suffix:focus-within{outline:2px solid var(--ink);outline-offset:2px}
 .suffix input{border:0;background:transparent;flex:1;min-width:0;padding-right:2px}.suffix input:focus-visible{outline:none}
 .suffix span{padding-right:12px;color:var(--mute);font-weight:400;font-size:16px}
-form:invalid #copy,form:has(#name.example) #copy{opacity:.55}
+form:invalid #copy,form:has(#name.example) #copy{background:var(--field);color:var(--ink);border:1px solid var(--line)}
 #name.example,#mobile.example,#email.example{color:var(--mute);font-style:italic}
 .go{display:flex;width:fit-content}
 .fade{opacity:0;transition:opacity .25s ease}.fade.on{opacity:1}@media(prefers-reduced-motion:reduce){.fade,.l2,.l2 #title,.l2 .seg button{transition:none}}
@@ -80,6 +80,8 @@ label.off #office{padding:0;min-height:0;border:0;background:transparent;font-si
 .stage{padding:24px 28px}.mail{padding:22px 26px 24px}.mail .body{margin-bottom:16px}.bar{margin-bottom:12px}.pbar{margin-top:22px}.phoneframe .mail{padding:20px 20px 22px}
 .rule{grid-area:rule;border:0;border-top:1px solid var(--line);margin:0;align-self:center}
 main{max-width:1040px;padding:28px 20px 28px}.stage{padding:20px 24px}.mail{padding:18px 22px 20px}.mail .body{margin-bottom:12px}.bar{margin-bottom:10px}.pbar{margin-top:16px}.phoneframe .mail{padding:16px 18px 18px}.grid{row-gap:18px}.top{margin:0}.a-comp ol,.a-phone ol{font-size:14px;margin-top:8px}.a-phone .sp{font-size:14px;margin-top:6px}ol li{margin-bottom:5px}.go{min-height:36px;margin:4px 0 0}.apps{margin-top:8px}.apps-f{margin-top:4px}
+.step{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--ink);margin-bottom:12px}.step .n{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--mute)}#f>.s2,#f>.s3{margin:26px 0 10px}#copy{margin-top:0}#status{margin-top:8px}.s3b .go{margin:0}body:not(.copied) .s3b .go{background:var(--field);color:var(--ink);border:1px solid var(--line)}#copy,.s3b .go{transition:background-color .25s ease,border-color .25s ease}.s3t{font-size:14px;color:var(--mute);margin:8px 0 0}.s3t b{color:var(--ink)}#f>label:has(#email){margin-top:22px}
+#status:empty{display:none}#f>.s3{margin-top:22px}
 </style>
 </head>
 <body>
@@ -88,18 +90,23 @@ main{max-width:1040px;padding:28px 20px 28px}.stage{padding:20px 24px}.mail{padd
 <header class="top a-head"><img class="logo" src="superbuilt-logo.png" width="139" height="16" alt="Superbuilt"><h1>Email signature generator</h1></header>
 <section class="a-form">
 <form id="f" autocomplete="off" novalidate>
+<div class="step"><span class="n">1</span>Fill in your details</div>
 <label>Full name<input id="name" value="Shim Shady" class="example" required autocomplete="off"></label>
 <div class="l2"><input id="title" class="locked" value="superbuilt.co" readonly tabindex="-1" maxlength="40" aria-label="Title"><div class="seg" role="group" aria-label="Under your name"><button type="button" id="l2Web" aria-pressed="true">Website</button><button type="button" id="l2Title" aria-pressed="false">Title</button></div></div>
 <label>Email<span class="suffix"><input id="email" class="example" required autocapitalize="off" spellcheck="false" pattern="[A-Za-z0-9._\-]+" value="shim"><span>@superbuilt.co</span></span></label>
 <label><span>Mobile <small>optional</small></span><input id="mobile" inputmode="tel" value="123.456.7890" class="example"></label>
 <label class="off"><span>Office</span><input id="office" inputmode="tel" value="415.415.1233"></label>
+<div class="step s2"><span class="n">2</span>Copy your signature</div>
 <button id="copy" type="submit">Copy signature</button>
 <p id="status" role="status"></p>
+<div class="step s3 desk"><span class="n">3</span>Paste it into Outlook</div>
+<div class="desk s3b"><a class="go" id="go" href="https://outlook.office.com/mail/options/accounts-category/signatures-subcategory" target="_blank" rel="noopener">Open Outlook signatures ↗</a><p class="s3t">Delete your old signature, paste, and hit <b>Save</b>.</p></div>
+<div class="step s3 mob"><span class="n">3</span>Paste it into your mail app (steps below)</div>
 </form>
 </section>
 <section class="stage a-stage" aria-label="Preview">
 <div class="bar"><h3 class="ph">Sent from your computer</h3>
-<div class="seg" role="group" aria-label="Preview mode"><button type="button" id="mLight" aria-pressed="true">Light</button><button type="button" id="mDark" aria-pressed="false">Dark</button></div></div>
+</div>
 <div id="mail" class="mail light"><div class="body" id="signoff"></div><div id="sig"></div></div>
 <p class="note" id="fit"></p>
 <div class="bar pbar"><h3 class="ph">Sent from your phone</h3></div>
@@ -109,17 +116,13 @@ main{max-width:1040px;padding:28px 20px 28px}.stage{padding:20px 24px}.mail{padd
 <hr class="rule">
 <section class="a-comp">
 <h2 class="sh">On your computer</h2>
-<ol class="desk">
-<li>Hit <b>Copy signature</b>.</li>
-<li>Open your Outlook signature settings (button below opens on web to the exact setting): <a class="go" href="https://outlook.office.com/mail/options/accounts-category/signatures-subcategory" target="_blank" rel="noopener">Open Outlook signatures ↗</a><div class="apps"><span class="apps-h">In the Outlook app:</span><dl><dt>New Outlook</dt><dd>Settings → Accounts → Signatures</dd><dt>Classic Outlook</dt><dd>File → Options → Mail → Signatures</dd><dt>Mac</dt><dd>Outlook → Settings → Signatures</dd></dl><span class="apps-f">(but seriously just use the button above it's way easier)</span></div></li>
-<li>Delete your old signature, paste, and hit <b>Save</b>.</li>
-</ol>
-<p class="sp mob">Open this page on your computer and do the same thing there. That’s the version with the SUPER&nbsp;BUILT mark.</p>
+<div class="desk"><div class="apps"><span class="apps-h">To find the desktop app settings:</span><dl><dt>New Outlook</dt><dd>Settings → Accounts → Signatures</dd><dt>Classic Outlook</dt><dd>File → Options → Mail → Signatures</dd><dt>Mac</dt><dd>Outlook → Settings → Signatures</dd></dl><span class="apps-f">(but seriously just use the button above it's way easier)</span></div></div>
+<p class="sp mob">Open this page on your computer and do the same thing there.</p>
 </section>
 <section class="a-phone">
 <h2 class="sh">On your phone</h2>
 <p class="sp desk">Outlook doesn’t sync signatures to your phone (apparently that’s too difficult for a small startup like Microsoft), so you’ll need to add it there too. Open this page on your phone, hit <b>Copy signature</b>, then:</p>
-<p class="sp mob">Outlook doesn’t sync signatures to your phone (apparently that’s too difficult for a small startup like Microsoft), so you’ll need to add it here too. Hit <b>Copy signature</b>, then:</p>
+<p class="sp mob">Outlook doesn’t sync signatures between your computer and your phone (apparently that’s too difficult for a small startup like Microsoft), so you’ll need to set it up on each one. Hit <b>Copy signature</b>, then:</p>
 <ol>
 <li><b>Outlook app:</b> tap your profile picture → Settings → Signature, then paste.</li>
 <li><b>iPhone Mail:</b> Settings → Apps → Mail → Signature, then paste. If it turns plain, shake the phone right away and tap <b>Undo</b>.</li>
@@ -203,15 +206,15 @@ const syncOffice=()=>{lock($('office'),true,OFFICE)};
 $('l2Web').onclick=()=>l2(false);$('l2Title').onclick=()=>l2(true);
 {const mb=$('mobile');mb.addEventListener('focus',()=>{if(mb.classList.contains('example'))setTimeout(()=>mb.select(),0)})}
 $('mobile').addEventListener('input',()=>{$('mobile').classList.remove('example');syncOffice();render()});$('office').addEventListener('input',render);syncOffice();
-const mode=d=>{dark=d;$('mail').className='mail '+(d?'dark':'light');$('pmail').className='mail '+(d?'dark':'light');$('mLight').setAttribute('aria-pressed',!d);$('mDark').setAttribute('aria-pressed',d);render()};
-$('mLight').onclick=()=>mode(false);$('mDark').onclick=()=>mode(true);
-$('f').addEventListener('submit',async e=>{
+
+$('f').addEventListener('input',()=>{document.body.classList.remove('copied');$('status').textContent='';$('copy').textContent='Copy signature'});
+$('f').addEventListener('submit',async e=>{document.body.classList.remove('copied');
  e.preventDefault();copying=true;if(nm.classList.contains('example')){copying=false;nm.focus();return}const bad=$('f').querySelector(':invalid');if(bad){copying=false;bad.focus();return}render();
  const text=$('txt').textContent;const html=PHONE?window.__phoneHtml:sig(URL_,LIGHT);copying=false;render();const box=$('clip');box.innerHTML=html;
  let ok=false;
  try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})]);ok=true}catch(err){}
  if(!ok){try{const r=document.createRange();r.selectNodeContents(box);const g=getSelection();g.removeAllRanges();g.addRange(r);ok=document.execCommand('copy');g.removeAllRanges()}catch(err){}}
- $('status').textContent=ok?(PHONE?'Copied. Now paste it into your mail app’s signature setting.':'Copied. Now paste it into Outlook’s signature settings.'):'This view blocked copying. Open this page in its own browser tab and try again.';
+ if(ok){document.body.classList.add('copied');$('copy').textContent='Copied ✓'}$('status').textContent=ok?'':'This view blocked copying. Open this page in its own browser tab and try again.';
 });
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});document.addEventListener('DOMContentLoaded',render);addEventListener('load',()=>{render();setTimeout(render,300)});
 if(document.readyState!=='loading')render();
