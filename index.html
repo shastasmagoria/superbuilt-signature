@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex, noai, noimageai">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Superbuilt email signature generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--panel:light-dark(#f4f4f2,#1d1d1d);--ink:light-dark(#111111,#ededed);--mute:light-dark(#5c6068,#a4a8ae);--line:light-dark(#dcdcd8,#333);--field:light-dark(#ffffff,#222)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1180px;margin:0 auto;padding:40px 20px 64px}
+.top{margin:0}.logo{display:block;height:16px;width:auto}h1{font-size:15px;font-weight:500;line-height:1.3;margin:10px 0 0;color:var(--mute)}
+.sh{font-size:15px;font-weight:600;margin:32px 0 0;color:var(--ink)}.sh+ol{margin-top:10px}.sp{font-size:15px;color:var(--mute);margin:8px 0 0}.sp b{color:var(--ink);font-weight:600}.sp+ol{margin-top:10px}
+.grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);grid-template-areas:"head stage" "form stage" "comp phone";grid-template-rows:auto 1fr auto;column-gap:28px;row-gap:24px;align-items:start}
+.a-head{grid-area:head}.a-form{grid-area:form}.a-stage{grid-area:stage}.a-comp{grid-area:comp}.a-phone{grid-area:phone;max-width:62ch}
+.a-comp .sh,.a-phone .sh{margin-top:8px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "form" "phone" "comp" "stage";grid-template-rows:auto}}
+form{display:grid;gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+label small{font-weight:400;color:var(--mute)}
+input{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-height:44px}
+input:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;border-radius:8px;cursor:pointer;padding:0 18px}
+#copy{background:var(--ink);color:var(--bg);border:0;width:100%}
+#status{font-size:14px;color:var(--mute);min-height:1.4em;margin:0}
+.stage{background:var(--panel);border-radius:14px;padding:clamp(16px,3vw,32px)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.bar span{font-size:14px;color:var(--mute)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:transparent;color:var(--ink);border:0;border-radius:0;min-height:36px;font-weight:500;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mail{border-radius:10px;padding:26px 28px 34px;overflow-x:auto;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.mail.light{background:#fff;color:#111}.mail.dark{background:#262626;color:#ededed}
+.mail .body{font:15px/22px Aptos,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif;margin-bottom:20px}
+.note{font-size:14px;color:var(--mute);margin:12px 0 0}
+ol{padding-left:20px;margin:28px 0 0;color:var(--mute);font-size:15px}
+ol b{color:var(--ink);font-weight:600}
+ol li{margin-bottom:8px}.go{display:inline-flex;align-items:center;min-height:40px;margin:6px 0 2px;padding:0 14px;border:1px solid var(--line);border-radius:8px;color:var(--ink);font-weight:600;text-decoration:none;background:var(--field)}.go:hover{border-color:var(--ink)}
+.phone{margin-top:32px;padding-top:24px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+.phone h2{font-size:18px;font-weight:600;color:var(--ink);margin:0 0 6px}.phone p{margin:0 0 12px}.phone b{color:var(--ink);font-weight:600}
+pre{font:14px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 12px;white-space:pre-wrap}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);width:100%}
+.hint{font-size:14px;color:var(--mute);margin:16px 0 0}.hint b{color:var(--ink);font-weight:600}
+body.is-phone .desk,body:not(.is-phone) .mob{display:none}
+.pbar{margin-top:28px}.phoneframe{max-width:340px;border:1px solid var(--line);border-radius:22px;overflow:hidden}.phoneframe .mail{border-radius:0;padding:22px 20px 36px;box-shadow:none}.ph{font-size:15px;font-weight:600;margin:0;color:var(--ink)}
+#clip{position:fixed;left:-9999px;top:0;background:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo{filter:invert(1)}}:root[data-theme=dark] .logo{filter:invert(1)}
+#copy{background:#D2D779;color:#111}#copy:hover{background:#C4CA66}.go{background:#D2D779;border-color:#D2D779;color:#111}.go:hover{background:#C4CA66;border-color:#C4CA66}
+.l2{display:grid;gap:6px;font-size:14px;font-weight:500}.l2 .seg{justify-self:start}
+.suffix{display:flex;align-items:center;background:var(--field);border:1px solid var(--line);border-radius:8px;min-height:44px}
+.suffix:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+.suffix input{border:0;background:transparent;flex:1;min-width:0;padding-right:2px}.suffix input:focus-visible{outline:none}
+.suffix span{padding-right:12px;color:var(--mute);font-weight:400;font-size:16px}
+form:invalid #copy,form:has(#name.example) #copy{opacity:.55}
+#name.example,#mobile.example,#email.example{color:var(--mute);font-style:italic}
+.go{display:flex;width:fit-content}
+.fade{opacity:0;transition:opacity .25s ease}.fade.on{opacity:1}@media(prefers-reduced-motion:reduce){.fade,.l2,.l2 #title,.l2 .seg button{transition:none}}
+input.locked{border-color:transparent;background:transparent;color:var(--mute);cursor:default}input.locked:focus-visible{outline:none}
+.a-comp .sh,.a-phone .sh{margin-top:0}
+
+#f{gap:0}
+#f>label{gap:6px}
+#f>.l2{margin-top:8px}
+#f>label:has(#email){margin-top:28px}
+#f>label:has(#mobile),#f>label.off{margin-top:16px}
+#copy{margin-top:28px}
+#status{margin-top:10px}
+.l2{transition:background-color .25s ease,border-color .25s ease,outline-color .25s ease;display:flex;align-items:center;gap:8px;background:var(--field);border:1px solid var(--line);border-radius:8px;min-height:44px;padding-right:4px}
+.l2{outline:2px solid transparent;outline-offset:2px}.l2:focus-within:has(#title:not(.locked)){outline-color:var(--ink)}
+.l2 #title{transition:color .25s ease;flex:1;border:0;background:transparent;min-height:42px}
+.l2 #title:focus-visible{outline:none}
+.l2 .seg{flex:none;border-radius:6px}
+.l2 .seg button{transition:background-color .25s ease,color .25s ease;min-height:34px;font-size:13px;padding:0 12px}
+.l2:has(#title.locked){background:transparent;border-color:transparent}
+label.off{display:flex;align-items:baseline;gap:12px}
+label.off #office{padding:0;min-height:0;border:0;background:transparent;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<div class="grid">
+<header class="top a-head"><img class="logo" src="superbuilt-logo.png" width="139" height="16" alt="Superbuilt"><h1>Email signature generator</h1></header>
+<section class="a-form">
+<form id="f" autocomplete="off" novalidate>
+<label>Full name<input id="name" value="Shim Shady" class="example" required autocomplete="off"></label>
+<div class="l2"><input id="title" class="locked" value="superbuilt.co" readonly tabindex="-1" maxlength="40" aria-label="Title"><div class="seg" role="group" aria-label="Under your name"><button type="button" id="l2Web" aria-pressed="true">Website</button><button type="button" id="l2Title" aria-pressed="false">Title</button></div></div>
+<label>Email<span class="suffix"><input id="email" class="example" required autocapitalize="off" spellcheck="false" pattern="[A-Za-z0-9._\-]+" value="shim"><span>@superbuilt.co</span></span></label>
+<label><span>Mobile <small>optional</small></span><input id="mobile" inputmode="tel" value="123.456.7890" class="example"></label>
+<label class="off"><span>Office</span><input id="office" inputmode="tel" value="415.415.1233"></label>
+<button id="copy" type="submit">Copy signature</button>
+<p id="status" role="status"></p>
+</form>
+</section>
+<section class="stage a-stage" aria-label="Preview">
+<div class="bar"><h3 class="ph">Sent from your computer</h3>
+<div class="seg" role="group" aria-label="Preview mode"><button type="button" id="mLight" aria-pressed="true">Light</button><button type="button" id="mDark" aria-pressed="false">Dark</button></div></div>
+<div id="mail" class="mail light"><div class="body" id="signoff"></div><div id="sig"></div></div>
+<p class="note" id="fit"></p>
+<div class="bar pbar"><h3 class="ph">Sent from your phone</h3></div>
+<div class="phoneframe"><div id="pmail" class="mail light"><div class="body" id="psignoff"></div><div id="psig"></div></div></div>
+
+</section>
+<section class="a-comp">
+<h2 class="sh">On your computer</h2>
+<ol class="desk">
+<li>Hit <b>Copy signature</b>.</li>
+<li>Open your Outlook signature settings (button below opens on web to the exact setting): <a class="go" href="https://outlook.office.com/mail/options/accounts-category/signatures-subcategory" target="_blank" rel="noopener">Open Outlook signatures ↗</a><small>Or in Outlook: Settings → Account → Signatures.</small></li>
+<li>Delete your old signature, paste, and hit <b>Save</b>.</li>
+</ol>
+<p class="sp mob">Open this page on your computer and do the same thing there. That’s the version with the SUPER&nbsp;BUILT mark.</p>
+</section>
+<section class="a-phone">
+<h2 class="sh">On your phone</h2>
+<p class="sp desk">Outlook doesn’t sync signatures to your phone (apparently that’s too difficult for a small startup like Microsoft), so you’ll need to add it there too. Open this page on your phone, hit <b>Copy signature</b>, then:</p>
+<p class="sp mob">Outlook doesn’t sync signatures to your phone (apparently that’s too difficult for a small startup like Microsoft), so you’ll need to add it here too. Hit <b>Copy signature</b>, then:</p>
+<ol>
+<li><b>Outlook app:</b> tap your profile picture → Settings → Signature, then paste.</li>
+<li><b>iPhone Mail:</b> Settings → Apps → Mail → Signature, then paste. If it turns plain, shake the phone right away and tap <b>Undo</b>.</li>
+</ol>
+<pre id="txt" hidden></pre>
+</section>
+</div>
+<div id="clip" aria-hidden="true"></div>
+</main>
+<script>
+{
+
+const URL_={sup:"https://shastasmagoria.github.io/superbuilt-signature/superbuilt-stack-super.png",bui:"https://shastasmagoria.github.io/superbuilt-signature/superbuilt-stack-built.png"};
+const IMG=URL_;
+const PHONE=matchMedia('(pointer:coarse)').matches&&/iPhone|iPad|Android|Mobile/i.test(navigator.userAgent);
+if(PHONE)document.body.classList.add('is-phone');
+const F="Aptos,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif";
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const digits=s=>String(s).replace(/\D/g,'');
+const fmt=s=>{let d=digits(s);if(d.length===11&&d[0]==='1')d=d.slice(1);return d.length===10?d.slice(0,3)+'.'+d.slice(3,6)+'.'+d.slice(6):String(s).trim()};
+const tel=s=>{let d=digits(s);if(d.length===10)d='1'+d;return 'tel:+'+d};
+let padB=12,dark=false,emailEdited=false,useTitle=false;
+const local=()=>$('email').value.trim().split('@')[0];
+const EM=()=>local()?local()+'@superbuilt.co':'you@superbuilt.co';
+let savedTitle='',copying=false;const MOB=()=>copying&&$('mobile').classList.contains('example')?'':$('mobile').value.trim();const OFFICE='415.415.1233';
+const TI=()=>useTitle&&$('title').value.trim()?$('title').value.trim():'';
+function sig(src,c){
+ const T='role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;mso-table-lspace:0;mso-table-rspace:0;"';
+ const st=(s,lh,w,col)=>`font-family:${F};font-size:${s}px;line-height:${lh}px;mso-line-height-rule:exactly;font-weight:${w};color:${col};`;
+ const a=(h,t,col)=>`<a href="${h}" style="color:${col};text-decoration:none;">${t}</a>`;
+ const lab=t=>`<span style="font-size:9.5px;color:${c.soft};">${t}</span>&nbsp;`;
+ const name=esc($('name').value.trim()||'Your Name'),em=EM(),mob=MOB(),off=$('office').value.trim();
+ const parts=[];
+ if(mob)parts.push(lab('M')+a(tel(mob),esc(fmt(mob)),c.gray));
+ if(off)parts.push(lab('O')+a(tel(off),esc(fmt(off)),c.gray));
+ const phones=parts.join(`<span style="color:${c.soft};">&nbsp;&nbsp;/&nbsp;&nbsp;</span>`);
+ const lines=[em?a('mailto:'+esc(em),esc(em),c.gray):'',phones].filter(Boolean).join('<br>');
+ return `<table ${T}><tr><td data-k="top" valign="bottom" style="padding:0;">
+<div style="${st(14.5,20,600,c.ink)}white-space:nowrap;">${name}</div>
+<div style="${st(12,17,400,c.ink)}white-space:nowrap;">${TI()?esc(TI()):a('https://superbuilt.co','superbuilt.co',c.ink)}</div></td>
+<td valign="bottom" style="padding:0 0 3px 12px;"><img src="${src.sup}" width="137" height="30" alt="" style="display:block;border:0;outline:none;width:137px;height:30px;"></td></tr></table>
+<table ${T}><tr><td data-k="bot" valign="bottom" style="padding:0;${st(12,17,400,c.gray)}white-space:nowrap;">${lines}</td>
+<td valign="bottom" style="padding:0 0 3px ${padB}px;"><img src="${src.bui}" width="118" height="30" alt="" style="display:block;border:0;outline:none;width:118px;height:30px;"></td></tr></table>`;
+}
+const LIGHT={ink:'#111111',gray:'#5A606A',soft:'#A0A5AD'},DARK={ink:'#F2F2F2',gray:'#B8BCC4',soft:'#80858C'};
+function render(){
+ padB=12;
+ {const ti=$('title');if(!useTitle&&ti.value!=='superbuilt.co'){if(ti.value.trim())savedTitle=ti.value;ti.value='superbuilt.co'}}
+ if($('office').readOnly&&$('office').value!=='415.415.1233')$('office').value='415.415.1233';
+ $('office').setCustomValidity($('mobile').value.trim()||$('office').value.trim()?'':'Add a mobile or office number.');
+ const first=($('name').value.trim().split(/\s+/)[0])||'';
+ $('signoff').innerHTML='Best,<br>'+esc(first);
+ $('sig').innerHTML=sig(IMG,dark?DARK:LIGHT);
+ const top=$('sig').querySelector('[data-k=top]').offsetWidth,bot=$('sig').querySelector('[data-k=bot]').offsetWidth;
+ const gap=bot-top;
+ if(gap<30){padB=12+30-gap;$('sig').innerHTML=sig(IMG,dark?DARK:LIGHT);$('fit').textContent=nm.classList.contains('example')?'':'Long name or title: BUILT has been moved right so it stays offset from SUPER.'}
+ else $('fit').textContent='';
+ const tn=$('name').value.trim(),te=EM(),l2=TI()||'superbuilt.co',tm=MOB(),to=$('office').value.trim();
+ const ph=[tm?'ᴍ '+fmt(tm):'',to?'ᴏ '+fmt(to):''].filter(Boolean).join('  /  ');
+ $('txt').textContent=[tn||'Your Name',l2,te,ph].filter(Boolean).join('\n');
+ const phoneSig=c=>{const fs=(s,col,w)=>`font-family:${F};font-size:${s}px;line-height:1.4;color:${col};font-weight:${w};`;
+  const lb=t=>`<span style="font-size:10px;color:${c.soft};">${t}</span>&nbsp;`;
+  const phH=[tm?lb('M')+esc(fmt(tm)):'',to?lb('O')+esc(fmt(to)):''].filter(Boolean).join(`<span style="color:${c.soft};">&nbsp;&nbsp;/&nbsp;&nbsp;</span>`);
+  return `<div style="${fs(15,c.ink,600)}">${esc(tn||'Your Name')}</div><div style="${fs(13,c.ink,400)}">${esc(l2)}</div>`+(te?`<div style="${fs(13,c.gray,400)}">${esc(te)}</div>`:'')+(phH?`<div style="${fs(13,c.gray,400)}">${phH}</div>`:'')};
+ window.__phoneHtml=phoneSig(LIGHT);
+ $('psig').innerHTML=phoneSig(dark?DARK:LIGHT);$('psignoff').innerHTML='Best,<br>'+esc((tn.split(/\s+/)[0])||'');
+}
+
+const EXN='Shim Shady',EXE='shim';
+const nm=$('name');
+const clearEx=()=>{if(nm.classList.contains('example')){nm.classList.remove('example');nm.value='';$('email').classList.remove('example');if(!emailEdited)$('email').value='';render()}};
+nm.addEventListener('pointerdown',clearEx);nm.addEventListener('focus',clearEx);
+nm.addEventListener('blur',()=>{if(!nm.value.trim()){nm.value=EXN;nm.classList.add('example');if(!emailEdited)$('email').classList.add('example');if(!emailEdited)$('email').value=EXE;render()}});
+$('name').addEventListener('input',()=>{if(!emailEdited){const f=($('name').value.trim().split(/\s+/)[0]||'').toLowerCase().replace(/[^a-z0-9.-]/g,'');$('email').value=f}render()});
+$('email').addEventListener('input',()=>{$('email').classList.remove('example');emailEdited=true;const v=$('email').value;if(v.includes('@'))$('email').value=v.split('@')[0];render()});
+$('title').addEventListener('input',render);
+const lock=(el,on,val)=>{el.classList.toggle('locked',on);el.readOnly=on;el.tabIndex=on?-1:0;if(val!==undefined)el.value=val};
+const l2=t=>{if(t===useTitle)return;useTitle=t;$('l2Web').setAttribute('aria-pressed',!t);$('l2Title').setAttribute('aria-pressed',t);const ti=$('title');if(t){lock(ti,false,savedTitle);ti.placeholder='Your title';ti.focus()}else{savedTitle=ti.value;lock(ti,true,'superbuilt.co');ti.placeholder=''}render()};
+const syncOffice=()=>{lock($('office'),true,OFFICE)};
+$('l2Web').onclick=()=>l2(false);$('l2Title').onclick=()=>l2(true);
+{const mb=$('mobile');mb.addEventListener('focus',()=>{if(mb.classList.contains('example'))setTimeout(()=>mb.select(),0)})}
+$('mobile').addEventListener('input',()=>{$('mobile').classList.remove('example');syncOffice();render()});$('office').addEventListener('input',render);syncOffice();
+const mode=d=>{dark=d;$('mail').className='mail '+(d?'dark':'light');$('pmail').className='mail '+(d?'dark':'light');$('mLight').setAttribute('aria-pressed',!d);$('mDark').setAttribute('aria-pressed',d);render()};
+$('mLight').onclick=()=>mode(false);$('mDark').onclick=()=>mode(true);
+$('f').addEventListener('submit',async e=>{
+ e.preventDefault();copying=true;if(nm.classList.contains('example')){copying=false;nm.focus();return}const bad=$('f').querySelector(':invalid');if(bad){copying=false;bad.focus();return}render();
+ const text=$('txt').textContent;const html=PHONE?window.__phoneHtml:sig(URL_,LIGHT);copying=false;render();const box=$('clip');box.innerHTML=html;
+ let ok=false;
+ try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})]);ok=true}catch(err){}
+ if(!ok){try{const r=document.createRange();r.selectNodeContents(box);const g=getSelection();g.removeAllRanges();g.addRange(r);ok=document.execCommand('copy');g.removeAllRanges()}catch(err){}}
+ $('status').textContent=ok?(PHONE?'Copied. Now paste it into your mail app’s signature setting.':'Copied. Now paste it into Outlook’s signature settings.'):'This view blocked copying. Open this page in its own browser tab and try again.';
+});
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});document.addEventListener('DOMContentLoaded',render);addEventListener('load',()=>{render();setTimeout(render,300)});
+if(document.readyState!=='loading')render();
+}
+</script>
+</body>
+</html>
