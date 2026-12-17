@@ -13,10 +13,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system
 main{max-width:1180px;margin:0 auto;padding:40px 20px 64px}
 .top{margin:0}.logo{display:block;height:16px;width:auto}h1{font-size:15px;font-weight:500;line-height:1.3;margin:10px 0 0;color:var(--mute)}
 .sh{font-size:15px;font-weight:600;margin:32px 0 0;color:var(--ink)}.sh+ol{margin-top:10px}.sp{font-size:15px;color:var(--mute);margin:8px 0 0}.sp b{color:var(--ink);font-weight:600}.sp+ol{margin-top:10px}
-.grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);grid-template-areas:"head stage" "form stage" "comp phone";grid-template-rows:auto 1fr auto;column-gap:28px;row-gap:24px;align-items:start}
+.grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);grid-template-areas:"head stage" "form stage" "rule rule" "comp phone";grid-template-rows:auto 1fr auto auto;column-gap:28px;row-gap:24px;align-items:start}
 .a-head{grid-area:head}.a-form{grid-area:form}.a-stage{grid-area:stage}.a-comp{grid-area:comp}.a-phone{grid-area:phone;max-width:62ch}
 .a-comp .sh,.a-phone .sh{margin-top:8px}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "form" "phone" "comp" "stage";grid-template-rows:auto}}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "form" "rule" "phone" "comp" "stage";grid-template-rows:auto}}
 form{display:grid;gap:16px}
 label{display:grid;gap:6px;font-size:14px;font-weight:500}
 label small{font-weight:400;color:var(--mute)}
@@ -76,6 +76,9 @@ input.locked{border-color:transparent;background:transparent;color:var(--mute);c
 .l2:has(#title.locked){background:transparent;border-color:transparent}
 label.off{display:flex;align-items:baseline;gap:12px}
 label.off #office{padding:0;min-height:0;border:0;background:transparent;font-size:15px}
+.apps{margin-top:10px;font-size:13px;color:var(--mute)}.apps-h{display:block;margin-bottom:4px}.apps dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0}.apps dt{color:var(--ink);font-weight:500}.apps dd{margin:0}.apps-f{display:block;margin-top:6px;font-style:italic}
+.stage{padding:24px 28px}.mail{padding:22px 26px 24px}.mail .body{margin-bottom:16px}.bar{margin-bottom:12px}.pbar{margin-top:22px}.phoneframe .mail{padding:20px 20px 22px}
+.rule{grid-area:rule;border:0;border-top:1px solid var(--line);margin:0;align-self:center}
 </style>
 </head>
 <body>
@@ -102,11 +105,12 @@ label.off #office{padding:0;min-height:0;border:0;background:transparent;font-si
 <div class="phoneframe"><div id="pmail" class="mail light"><div class="body" id="psignoff"></div><div id="psig"></div></div></div>
 
 </section>
+<hr class="rule">
 <section class="a-comp">
 <h2 class="sh">On your computer</h2>
 <ol class="desk">
 <li>Hit <b>Copy signature</b>.</li>
-<li>Open your Outlook signature settings (button below opens on web to the exact setting): <a class="go" href="https://outlook.office.com/mail/options/accounts-category/signatures-subcategory" target="_blank" rel="noopener">Open Outlook signatures ↗</a><small>Or in Outlook: Settings → Account → Signatures.</small></li>
+<li>Open your Outlook signature settings (button below opens on web to the exact setting): <a class="go" href="https://outlook.office.com/mail/options/accounts-category/signatures-subcategory" target="_blank" rel="noopener">Open Outlook signatures ↗</a><div class="apps"><span class="apps-h">In the Outlook app:</span><dl><dt>New Outlook</dt><dd>Settings → Accounts → Signatures</dd><dt>Classic Outlook</dt><dd>File → Options → Mail → Signatures</dd><dt>Mac</dt><dd>Outlook → Settings → Signatures</dd></dl><span class="apps-f">(but seriously just use the button above it's way easier)</span></div></li>
 <li>Delete your old signature, paste, and hit <b>Save</b>.</li>
 </ol>
 <p class="sp mob">Open this page on your computer and do the same thing there. That’s the version with the SUPER&nbsp;BUILT mark.</p>
