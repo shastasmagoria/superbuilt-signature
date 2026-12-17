@@ -1,1 +1,1 @@
-Self-serve email signature maker for Superbuilt staff.
+Self-serve email signature maker for Superbuilt employees.
