@@ -82,6 +82,8 @@ label.off #office{padding:0;min-height:0;border:0;background:transparent;font-si
 main{max-width:1040px;padding:28px 20px 28px}.stage{padding:20px 24px}.mail{padding:18px 22px 20px}.mail .body{margin-bottom:12px}.bar{margin-bottom:10px}.pbar{margin-top:16px}.phoneframe .mail{padding:16px 18px 18px}.grid{row-gap:18px}.top{margin:0}.a-comp ol,.a-phone ol{font-size:14px;margin-top:8px}.a-phone .sp{font-size:14px;margin-top:6px}ol li{margin-bottom:5px}.go{min-height:36px;margin:4px 0 0}.apps{margin-top:8px}.apps-f{margin-top:4px}
 .step{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--ink);margin-bottom:12px}.step .n{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--mute)}#f>.s2,#f>.s3{margin:26px 0 10px}#copy{margin-top:0}#status{margin-top:8px}.s3b .go{margin:0}body:not(.copied) .s3b .go{background:var(--field);color:var(--ink);border:1px solid var(--line)}#copy,.s3b .go{transition:background-color .25s ease,border-color .25s ease}.s3t{font-size:14px;color:var(--mute);margin:8px 0 0}.s3t b{color:var(--ink)}#f>label:has(#email){margin-top:22px}
 #status:empty{display:none}#f>.s3{margin-top:22px}
+.bl{font:15px/22px Aptos,"Segoe UI",Helvetica,Arial,sans-serif;color:#111;filter:blur(3.2px);opacity:.45;user-select:none}.bl.so{margin-top:14px}.mail .body{margin-bottom:20px}
+#mail{overflow-x:hidden}#sig{width:max-content}
 </style>
 </head>
 <body>
@@ -168,6 +170,8 @@ function sig(src,c){
 <table ${T}><tr><td data-k="bot" valign="bottom" style="padding:0;${st(12,17,400,c.gray)}white-space:nowrap;">${lines}</td>
 <td valign="bottom" style="padding:0 0 3px ${padB}px;"><img src="${src.bui}" width="118" height="30" alt="" style="display:block;border:0;outline:none;width:118px;height:30px;"></td></tr></table>`;
 }
+
+const fitSig=()=>{const g=$('sig');g.style.transform='';g.style.height='';const box=$('mail');const cs=getComputedStyle(box);const avail=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);const w=g.scrollWidth;if(w>avail){const k=avail/w;g.style.transformOrigin='left top';g.style.transform='scale('+k+')';g.style.height=(g.scrollHeight*k)+'px'}};addEventListener('resize',fitSig);
 const LIGHT={ink:'#111111',gray:'#5A606A',soft:'#A0A5AD'},DARK={ink:'#F2F2F2',gray:'#B8BCC4',soft:'#80858C'};
 function render(){
  padB=12;
@@ -175,7 +179,7 @@ function render(){
  if($('office').readOnly&&$('office').value!=='415.415.1233')$('office').value='415.415.1233';
  $('office').setCustomValidity($('mobile').value.trim()||$('office').value.trim()?'':'Add a mobile or office number.');
  const first=($('name').value.trim().split(/\s+/)[0])||'';
- $('signoff').innerHTML='Best,<br>'+esc(first);
+ $('signoff').innerHTML='<div class="bl" aria-hidden="true">Hi Dana, thanks for sending these over. I walked the site this morning and the framing looks good. Let’s sync Thursday on the window schedule.</div><div class="bl so" aria-hidden="true">Best,<br>'+esc(first)+'</div>';
  $('sig').innerHTML=sig(IMG,dark?DARK:LIGHT);
  const top=$('sig').querySelector('[data-k=top]').offsetWidth,bot=$('sig').querySelector('[data-k=bot]').offsetWidth;
  const gap=bot-top;
@@ -188,8 +192,8 @@ function render(){
   const lb=t=>`<span style="font-size:10px;color:${c.soft};">${t}</span>&nbsp;`;
   const phH=[tm?lb('M')+esc(fmt(tm)):'',to?lb('O')+esc(fmt(to)):''].filter(Boolean).join(`<span style="color:${c.soft};">&nbsp;&nbsp;/&nbsp;&nbsp;</span>`);
   return `<div style="${fs(15,c.ink,600)}">${esc(tn||'Your Name')}</div><div style="${fs(13,c.ink,400)}">${esc(l2)}</div>`+(te?`<div style="${fs(13,c.gray,400)}">${esc(te)}</div>`:'')+(phH?`<div style="${fs(13,c.gray,400)}">${phH}</div>`:'')};
- window.__phoneHtml=phoneSig(LIGHT);
- $('psig').innerHTML=phoneSig(dark?DARK:LIGHT);$('psignoff').innerHTML='Best,<br>'+esc((tn.split(/\s+/)[0])||'');
+ window.__phoneHtml=phoneSig(LIGHT);fitSig();
+ $('psig').innerHTML=phoneSig(dark?DARK:LIGHT);$('psignoff').innerHTML='<div class="bl" aria-hidden="true">Hi Dana, thanks for sending these over. I walked the site this morning and the framing looks good. Let’s sync Thursday on the window schedule.</div><div class="bl so" aria-hidden="true">Best,<br>'+esc((tn.split(/\s+/)[0])||'')+'</div>';
 }
 
 const EXN='Shim Shady',EXE='shim';
